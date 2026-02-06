@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Car Price Prediction</h1>
+
+    <form method="POST">
+        <!-- Year input (integer, no restrictions) -->
+        <label>Year</label>
+        <input type="number" name="Year" required>
+
+        <!-- Driven Wheels dropdown -->
+        <label>Driven Wheels</label>
+        <select name="Driven_Wheels" required>
+            <option value="all wheel drive">All Wheel Drive</option>
+            <option value="four wheel drive">Four Wheel Drive</option>
+            <option value="front wheel drive">Front Wheel Drive</option>
+            <option value="rear wheel drive">Rear Wheel Drive</option>
+        </select>
+
+        <!-- City MPG input (integer, no restrictions) -->
+        <label>City MPG</label>
+        <input type="number" name="city mpg" required>
+
+        <!-- Transmission Type dropdown -->
+        <label>Transmission Type</label>
+        <select name="Transmission Type" required>
+            <option value="AUTOMATED_MANUAL">Automated Manual</option>
+            <option value="AUTOMATIC">Automatic</option>
+            <option value="DIRECT_DRIVE">Direct Drive</option>
+            <option value="MANUAL">Manual</option>
+            <option value="UNKNOWN">Unknown</option>
+        </select>
+
+        <!-- Highway MPG input (integer, no restrictions) -->
+        <label>Highway MPG</label>
+        <input type="number" name="highway MPG" required>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction is not none %}
+        <div class="result">
+            Predicted Price: {{ prediction }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
